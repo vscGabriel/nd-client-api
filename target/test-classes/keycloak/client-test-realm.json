@@ -1,0 +1,7 @@
+{
+  "realm": "client-test", "enabled": true, "sslRequired": "none",
+  "roles": {"realm": [{"name":"ADMIN"},{"name":"CLIENTE"},{"name":"OPERADOR"}]},
+  "clients": [{"clientId":"client-test-client","enabled":true,"publicClient":true,"directAccessGrantsEnabled":true}],
+  "users": [{"id":"00000000-0000-0000-0000-000000000001","username":"admin-user","enabled":true,"email":"admin@example.test","emailVerified":true,"firstName":"Admin","lastName":"Teste",
+    "realmRoles":["ADMIN"],"credentials":[{"type":"password","value":"Admin-test-2026","temporary":false}]}]
+}

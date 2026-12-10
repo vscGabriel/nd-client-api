@@ -1,0 +1,9 @@
+C:\Users\gvscc\projeto_final_ads\services\nd-client-api\src\main\java\br\com\raizesdonordeste\client\adapter\inbound\rest\CustomerResource.java
+C:\Users\gvscc\projeto_final_ads\services\nd-client-api\src\main\java\br\com\raizesdonordeste\client\adapter\outbound\identity\KeycloakCustomerIdentityAdapter.java
+C:\Users\gvscc\projeto_final_ads\services\nd-client-api\src\main\java\br\com\raizesdonordeste\client\adapter\outbound\persistence\adapter\HibernateReactiveCustomerPersistenceAdapter.java
+C:\Users\gvscc\projeto_final_ads\services\nd-client-api\src\main\java\br\com\raizesdonordeste\client\adapter\outbound\persistence\entity\CustomerEntity.java
+C:\Users\gvscc\projeto_final_ads\services\nd-client-api\src\main\java\br\com\raizesdonordeste\client\adapter\outbound\persistence\repository\CustomerPanacheRepository.java
+C:\Users\gvscc\projeto_final_ads\services\nd-client-api\src\main\java\br\com\raizesdonordeste\client\application\CustomerIdentityPort.java
+C:\Users\gvscc\projeto_final_ads\services\nd-client-api\src\main\java\br\com\raizesdonordeste\client\application\CustomerRepository.java
+C:\Users\gvscc\projeto_final_ads\services\nd-client-api\src\main\java\br\com\raizesdonordeste\client\application\CustomerService.java
+C:\Users\gvscc\projeto_final_ads\services\nd-client-api\src\main\java\br\com\raizesdonordeste\client\domain\Customer.java

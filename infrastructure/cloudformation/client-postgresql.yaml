@@ -1,0 +1,41 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: PostgreSQL RDS dedicado ao nd-client-api.
+Parameters:
+  Environment: { Type: String, Default: dev, AllowedValues: [dev, hml, prd] }
+  DbInstanceClass: { Type: String, Default: db.t4g.micro }
+  DbName: { Type: String, Default: nd_client }
+  DbMasterUsername: { Type: String, Default: nd_client_app }
+  DbSubnetIds: { Type: List<AWS::EC2::Subnet::Id> }
+  DbSecurityGroupIds: { Type: List<AWS::EC2::SecurityGroup::Id> }
+Resources:
+  DbMasterSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub '${Environment}/nd-client-api/postgresql'
+      GenerateSecretString: { SecretStringTemplate: !Sub '{"username":"${DbMasterUsername}"}', GenerateStringKey: password, PasswordLength: 32, ExcludePunctuation: true }
+  DbSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties: { DBSubnetGroupDescription: !Sub 'Subnets nd-client-api ${Environment}', SubnetIds: !Ref DbSubnetIds }
+  ClientDatabase:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      DBInstanceIdentifier: !Sub '${Environment}-nd-client-api-postgresql'
+      Engine: postgres
+      DBInstanceClass: !Ref DbInstanceClass
+      AllocatedStorage: '20'
+      MaxAllocatedStorage: 100
+      StorageType: gp3
+      StorageEncrypted: true
+      DBName: !Ref DbName
+      MasterUsername: !Ref DbMasterUsername
+      MasterUserPassword: !Sub '{{resolve:secretsmanager:${DbMasterSecret}:SecretString:password}}'
+      VPCSecurityGroups: !Ref DbSecurityGroupIds
+      DBSubnetGroupName: !Ref DbSubnetGroup
+      BackupRetentionPeriod: 7
+      PubliclyAccessible: false
+      EnableCloudwatchLogsExports: [postgresql, upgrade]
+Outputs:
+  DbEndpoint: { Value: !GetAtt ClientDatabase.Endpoint.Address }
+  DbSecretArn: { Value: !Ref DbMasterSecret }
